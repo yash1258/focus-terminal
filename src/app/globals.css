@@ -7,6 +7,9 @@
   --neon-green: #39ff14;
   --neon-green-dim: rgba(57, 255, 20, 0.5);
   --neon-green-glow: rgba(57, 255, 20, 0.3);
+  --break-cyan: #00ffff;
+  --break-cyan-dim: rgba(0, 255, 255, 0.5);
+  --break-cyan-glow: rgba(0, 255, 255, 0.3);
   --scanline-color: rgba(0, 0, 0, 0.15);
   --text-muted: #4a4a4a;
   --border-green: rgba(57, 255, 20, 0.4);
@@ -37,57 +40,70 @@ body {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    var(--scanline-color) 2px,
-    var(--scanline-color) 4px
-  );
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      var(--scanline-color) 2px,
+      var(--scanline-color) 4px);
   animation: scanline-scroll 8s linear infinite;
 }
 
 @keyframes scanline-scroll {
-  0% { background-position: 0 0; }
-  100% { background-position: 0 100vh; }
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 0 100vh;
+  }
 }
 
 /* ===== GLITCH ANIMATION ===== */
 @keyframes glitch {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(0);
-    text-shadow: 
+    text-shadow:
       0 0 10px var(--neon-green),
       0 0 20px var(--neon-green-dim);
   }
+
   10% {
     transform: translate(-2px, -1px);
-    text-shadow: 
+    text-shadow:
       2px 0 #ff00ff,
       -2px 0 #00ffff,
       0 0 10px var(--neon-green);
   }
+
   20% {
     transform: translate(2px, 1px);
-    text-shadow: 
+    text-shadow:
       -2px 0 #ff00ff,
       2px 0 #00ffff,
       0 0 20px var(--neon-green);
   }
+
   30% {
     transform: translate(-1px, 2px) skewX(-2deg);
   }
+
   40% {
     transform: translate(1px, -1px) skewX(2deg);
   }
+
   50% {
     transform: translate(0);
     clip-path: inset(10% 0 60% 0);
   }
+
   60% {
     clip-path: inset(40% 0 20% 0);
   }
-  70%, 100% {
+
+  70%,
+  100% {
     clip-path: none;
     transform: translate(0);
   }
@@ -99,7 +115,7 @@ body {
 
 /* ===== NEON GLOW EFFECTS ===== */
 .neon-text {
-  text-shadow: 
+  text-shadow:
     0 0 5px var(--neon-green),
     0 0 10px var(--neon-green),
     0 0 20px var(--neon-green-dim),
@@ -108,7 +124,7 @@ body {
 
 .neon-border {
   border-color: var(--border-green);
-  box-shadow: 
+  box-shadow:
     0 0 5px var(--neon-green-glow),
     0 0 10px var(--neon-green-glow),
     inset 0 0 5px var(--neon-green-glow);
@@ -116,7 +132,7 @@ body {
 
 .neon-border:hover {
   border-color: var(--neon-green);
-  box-shadow: 
+  box-shadow:
     0 0 10px var(--neon-green-dim),
     0 0 20px var(--neon-green-glow),
     0 0 30px var(--neon-green-glow),
@@ -125,14 +141,12 @@ body {
 
 /* ===== TERMINAL FRAME ===== */
 .terminal-frame {
-  background: linear-gradient(
-    180deg,
-    rgba(13, 13, 13, 0.95) 0%,
-    rgba(5, 5, 5, 0.98) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(13, 13, 13, 0.95) 0%,
+      rgba(5, 5, 5, 0.98) 100%);
   border: 1px solid var(--border-green);
   border-radius: 4px;
-  box-shadow: 
+  box-shadow:
     0 0 20px var(--neon-green-glow),
     inset 0 0 60px rgba(0, 0, 0, 0.8);
 }
@@ -148,11 +162,27 @@ body {
 
 /* ===== CRT FLICKER ===== */
 @keyframes crt-flicker {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.98; }
-  52% { opacity: 1; }
-  54% { opacity: 0.97; }
-  56% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.98;
+  }
+
+  52% {
+    opacity: 1;
+  }
+
+  54% {
+    opacity: 0.97;
+  }
+
+  56% {
+    opacity: 1;
+  }
 }
 
 .crt-flicker {
@@ -179,12 +209,10 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--neon-green-glow),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      var(--neon-green-glow),
+      transparent);
   transform: translateX(-100%);
   transition: transform 0.3s ease;
 }
@@ -196,7 +224,7 @@ body {
 .cyber-button:hover {
   background: var(--neon-green-glow);
   border-color: var(--neon-green);
-  box-shadow: 
+  box-shadow:
     0 0 15px var(--neon-green-dim),
     inset 0 0 15px var(--neon-green-glow);
 }

@@ -7,6 +7,7 @@ interface TimerControlsProps {
     onStart: () => void;
     onPause: () => void;
     onReset: () => void;
+    onSkip?: () => void;
     disabled?: boolean;
 }
 
@@ -15,15 +16,16 @@ export function TimerControls({
     onStart,
     onPause,
     onReset,
+    onSkip,
     disabled = false,
 }: TimerControlsProps) {
     return (
-        <div className="flex gap-4 md:gap-6 justify-center flex-wrap">
+        <div className="flex gap-3 md:gap-4 justify-center flex-wrap">
             {/* Start/Pause Button */}
             <motion.button
                 onClick={isRunning ? onPause : onStart}
                 disabled={disabled}
-                className="cyber-button min-w-[140px]"
+                className="cyber-button min-w-[120px]"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
             >
@@ -43,7 +45,7 @@ export function TimerControls({
             {/* Reset Button */}
             <motion.button
                 onClick={onReset}
-                className="cyber-button min-w-[140px]"
+                className="cyber-button min-w-[120px]"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
             >
@@ -52,6 +54,21 @@ export function TimerControls({
                     RESET
                 </span>
             </motion.button>
+
+            {/* Skip Button (Pomodoro only) */}
+            {onSkip && (
+                <motion.button
+                    onClick={onSkip}
+                    className="cyber-button min-w-[120px] opacity-70 hover:opacity-100"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                >
+                    <span className="flex items-center justify-center gap-2">
+                        <SkipIcon />
+                        SKIP
+                    </span>
+                </motion.button>
+            )}
         </div>
     );
 }
@@ -59,8 +76,8 @@ export function TimerControls({
 function PlayIcon() {
     return (
         <svg
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="currentColor"
             className="opacity-80"
@@ -73,8 +90,8 @@ function PlayIcon() {
 function PauseIcon() {
     return (
         <svg
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="currentColor"
             className="opacity-80"
@@ -88,8 +105,8 @@ function PauseIcon() {
 function ResetIcon() {
     return (
         <svg
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -98,6 +115,21 @@ function ResetIcon() {
         >
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
             <path d="M3 3v5h5" />
+        </svg>
+    );
+}
+
+function SkipIcon() {
+    return (
+        <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="opacity-80"
+        >
+            <path d="M5 5v14l11-7z" />
+            <rect x="17" y="5" width="2" height="14" />
         </svg>
     );
 }
